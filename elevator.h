@@ -1,0 +1,59 @@
+﻿#ifndef ELEVATOR_H
+#define ELEVATOR_H
+
+#include <stdio.h>
+#include <windows.h>
+#include <stdlib.h> 
+#include <time.h>
+
+// ==========================================
+// 1. 시스템 상수 정의
+// ==========================================
+#define MAX_ELEVATORS   15      // 최대 엘리베이터 대수
+#define MAX_AGENT   15      // 최대 엘리베이터 대수
+#define MAX_WEIGHT      1450    // 최대 허용 하중 (kg)
+
+// 운행 상태 상수 (is_moving)
+#define STATE_IDLE      0       // 대기
+#define STATE_MOVING    1       // 운행중
+#define STATE_MAINT     2       // 점검중
+
+// 이동 방향 상수 (direction)
+#define DIR_STOP        0       // 정지
+#define DIR_UP          1       // 상행 (▲)
+#define DIR_DOWN        -1      // 하행 (▼)
+
+// ==========================================
+// 2. 구조체 정의
+// ==========================================
+
+typedef struct {
+    int current_floor;     //현재 층수
+    int target_floor[5];   //목표 층수
+    int direction;         //방향
+    int is_moving;         //승강기 상태
+    int weight;            //무게
+} Elevator;
+
+typedef struct {
+    int current_floor;  //현재 층수
+    int target_floor;   //목표 층수
+    int male;           //남자 승객 수
+    int female;         //여자 승객 수
+    int children;       //어린이 승객 수
+    int call;           //호출 여부
+    int call_evNum;     //호출한 승강기 호수
+} Passengers;
+
+// ==========================================
+// 3. 전역 배열 선언 (extern)
+// ==========================================
+extern Elevator elevators[MAX_ELEVATORS];
+extern Passengers agent[MAX_AGENT];
+
+// ==========================================
+// 4. 함수 원형 선언
+// ==========================================
+void view(void);
+
+#endif // ELEVATOR_H

@@ -28,20 +28,21 @@
 // ==========================================
 
 typedef struct {
-    int current_floor;     //현재 층수
-    int target_floor[5];   //목표 층수
-    int direction;         //방향
-    int is_moving;         //승강기 상태 -> 정지: 0 / 이동중: 1 / 점검중: -1
-    int weight;            //무게
+    int current_floor;     //현재 층수      -> -10 ~ 100
+    int target_floor[5];   //목표 층수      -> -10 ~ 100
+    int direction;         //방향          -> 정지: 0 / 상승: 1 / 하강: -1
+    int is_moving;         //승강기 상태    -> 정지: 0 / 이동중: 1 / 점검중: -1
+    int weight;            //무게          -> 0 ~ 1450
 } Elevator;
 
 typedef struct {
     int current_floor;  //현재 층수
     int target_floor;   //목표 층수
+    int direction;      //목표 방향         -> 상승: 1 / 하강: -1
     int male;           //남자 승객 수
     int female;         //여자 승객 수
     int children;       //어린이 승객 수
-    int call;           //호출 여부
+    int call;           //호출 여부         -> 0 / 1
     int call_evNum;     //호출한 승강기 호수
 } Passengers;
 

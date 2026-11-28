@@ -31,7 +31,7 @@ typedef struct {
     int current_floor;     //현재 층수
     int target_floor[5];   //목표 층수
     int direction;         //방향
-    int is_moving;         //승강기 상태
+    int is_moving;         //승강기 상태 -> 정지: 0 / 이동중: 1 / 점검중: -1
     int weight;            //무게
 } Elevator;
 
@@ -57,4 +57,5 @@ extern Passengers agent[MAX_AGENT];
 void view(void);
 void clear_screen(void);
 int random_floor(void);
+int find_targetEv(int);
 #endif // ELEVATOR_H

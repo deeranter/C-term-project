@@ -53,3 +53,7 @@ void view(void) {
         printf("%-15s\n", weight_str);
     }
 }
+
+void clear_screen(void) { // 화면 지워주는 함수
+    printf("\033[H\033[J");
+}

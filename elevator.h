@@ -55,5 +55,6 @@ extern Passengers agent[MAX_AGENT];
 // 4. 함수 원형 선언
 // ==========================================
 void view(void);
-
+void clear_screen(void);
+int random_floor(void);
 #endif // ELEVATOR_H

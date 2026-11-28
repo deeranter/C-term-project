@@ -3,5 +3,13 @@ Elevator elevators[MAX_ELEVATORS];
 Passengers agent[MAX_AGENT];
 
 int main(void){
-    view();
+    srand(time(NULL)); //랜덤 초기화
+    for (int i = 0;i < 5;i++) {   // 엘레베이터 층수 초기화
+        elevators[i].current_floor = random_floor();
+    }
+    while(1){
+        view();
+        Sleep(500);
+        clear_screen();
+    }
 }

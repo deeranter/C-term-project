@@ -9,8 +9,8 @@
 // ==========================================
 // 1. 시스템 상수 정의
 // ==========================================
-#define MAX_ELEVATORS   15      // 최대 엘리베이터 대수
-#define MAX_AGENT   15      // 최대 엘리베이터 대수
+#define MAX_ELEVATORS   5      // 최대 엘리베이터 대수
+#define MAX_AGENT   5      // 최대 집단 대수
 #define MAX_WEIGHT      1450    // 최대 허용 하중 (kg)
 
 // 운행 상태 상수 (is_moving)
@@ -56,6 +56,7 @@ extern Passengers agent[MAX_AGENT];
 // 4. 함수 원형 선언
 // ==========================================
 void view(void);
+void test_agent_view(void);
 void clear_screen(void);
 int random_floor(void);
 int find_targetEv(int);

@@ -59,5 +59,5 @@ void view(void);
 void test_agent_view(void);
 void clear_screen(void);
 int random_floor(void);
-int find_targetEv(int);
+int find_targetEv(int, int);
 #endif // ELEVATOR_H

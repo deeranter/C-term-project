@@ -19,7 +19,7 @@ int find_targetEv(int agent_floor, int agent_dir) {
 
         int floors_diff = abs(elevators[i].current_floor - agent_floor);
         if ((elevators[i].current_floor > 0 && agent_floor < 0) || (elevators[i].current_floor < 0 && agent_floor > 0)) {
-            floors_diff -= 1; //계산 오차 제거
+            floors_diff -= 1; //계산 오차 제거 
         }
 
         // 2. 대기(정지) 상태인 경우

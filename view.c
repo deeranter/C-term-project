@@ -113,7 +113,11 @@ void test_agent_view(void) {
         // 7. 호출 여부 (call: 1이면 호출중, 0이면 대기/미호출)
         if (agent[i].call == 1) {
             printf("%-10s ", "호출중");
-        } else {
+        } 
+        else if(agent[i].call == 2){
+            printf("%-10s ", "이동중");
+        }
+        else {
             printf("%-10s ", "미호출");
         }
 

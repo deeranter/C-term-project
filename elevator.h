@@ -31,6 +31,7 @@
 typedef struct {
     int current_floor;     //현재 층수      -> -10 ~ 100
     int target_floor[MAX_TARGETS];   //목표 층수      -> -10 ~ 100
+    int target_count;               // 현재 배열에 들어있는 목표 층수 개수
     int direction;         //방향          -> 정지: 0 / 상승: 1 / 하강: -1
     int is_moving;         //승강기 상태    -> 정지: 0 / 이동중: 1 / 점검중: -1
     int weight;            //무게          -> 0 ~ 1450
@@ -64,4 +65,5 @@ int find_targetEv(int, int);
 void agent_call(void);
 void set_random_passengers(Passengers *p);
 void ev_moving(void);
+void push_and_sort(int, int);
 #endif // ELEVATOR_H

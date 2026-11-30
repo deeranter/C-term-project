@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <stdlib.h> 
 #include <time.h>
+#include <conio.h>
 
 // ==========================================
 // 1. 시스템 상수 정의
@@ -35,6 +36,7 @@ typedef struct {
     int direction;         //방향          -> 정지: 0 / 상승: 1 / 하강: -1
     int is_moving;         //승강기 상태    -> 정지: 0 / 이동중: 1 / 점검중: -1
     int weight;            //무게          -> 0 ~ 1450
+    int wait_ticks;        // [추가] 문 개폐 대기 시간 (1초 = 2틱, 3초 = 6틱)
 } Elevator;
 
 typedef struct {
@@ -52,7 +54,7 @@ typedef struct {
 // 3. 전역 배열 선언 (extern)
 // ==========================================
 extern Elevator elevators[MAX_ELEVATORS];
-extern Passengers agent[MAX_AGENT];
+extern Passengers agent[MAX_AGENT + 1];
 
 // ==========================================
 // 4. 함수 원형 선언
@@ -66,4 +68,6 @@ void agent_call(void);
 void set_random_passengers(Passengers *p);
 void ev_moving(void);
 void push_and_sort(int, int);
+void user_input(void);
+void admin_menu(void);
 #endif // ELEVATOR_H

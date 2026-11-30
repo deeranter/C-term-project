@@ -60,4 +60,6 @@ void test_agent_view(void);
 void clear_screen(void);
 int random_floor(void);
 int find_targetEv(int, int);
+void agent_call(void);
+void set_random_passengers(Passengers *p);
 #endif // ELEVATOR_H

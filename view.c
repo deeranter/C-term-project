@@ -120,7 +120,7 @@ void test_agent_view(void) {
         // 8. 호출한 승강기 호수 (호출 상태일 때만 호기 표시)
         // 주의: call_evNum에 인덱스(0~4)가 들어있다면 +1, 호기 번호(1~5)가 직접 들어있다면 그대로 출력
         if (agent[i].call == 1 && agent[i].call_evNum >= 0) {
-            sprintf(ev_str, "%d호기", agent[i].call_evNum); 
+            sprintf(ev_str, "%d호기", agent[i].call_evNum+1); 
         } else {
             sprintf(ev_str, "-");
         }

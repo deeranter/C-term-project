@@ -9,6 +9,7 @@
 // ==========================================
 // 1. 시스템 상수 정의
 // ==========================================
+#define MAX_TARGETS 20
 #define MAX_ELEVATORS   5      // 최대 엘리베이터 대수
 #define MAX_AGENT   5      // 최대 집단 대수
 #define MAX_WEIGHT      1450    // 최대 허용 하중 (kg)
@@ -29,7 +30,7 @@
 
 typedef struct {
     int current_floor;     //현재 층수      -> -10 ~ 100
-    int target_floor[5];   //목표 층수      -> -10 ~ 100
+    int target_floor[MAX_TARGETS];   //목표 층수      -> -10 ~ 100
     int direction;         //방향          -> 정지: 0 / 상승: 1 / 하강: -1
     int is_moving;         //승강기 상태    -> 정지: 0 / 이동중: 1 / 점검중: -1
     int weight;            //무게          -> 0 ~ 1450
@@ -62,4 +63,5 @@ int random_floor(void);
 int find_targetEv(int, int);
 void agent_call(void);
 void set_random_passengers(Passengers *p);
+void ev_moving(void);
 #endif // ELEVATOR_H

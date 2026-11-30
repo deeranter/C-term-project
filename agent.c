@@ -1,8 +1,8 @@
 ﻿#include "elevator.h"
 
 void agent_call(void) {
-    // 0.5초마다 10% 확률로 새로운 승객 집단 호출 발생
-    if ((rand() % 100) < 10) {
+    // 0.5초마다 5% 확률로 새로운 승객 집단 호출 발생
+    if ((rand() % 100) < 5) {
         for (int i = 0; i < 5; i++) {
             // 현재 비어있는(미호출 상태) 에이전트 슬롯 탐색
             if (agent[i].call == 0) {
@@ -32,8 +32,8 @@ void set_random_passengers(Passengers *p) {
     // 1. 랜덤 인원 생성 (0명만 나오는 경우 방지를 위해 최소 1명 이상 보장)
     // 최대 하중 초과 테스트가 잘 일어나도록 넉넉한 범위(예: 0~15명)로 설정
     do {
-        p->male = rand() % 16;      // 0 ~ 15명
-        p->female = rand() % 16;    // 0 ~ 15명
-        p->children = rand() % 11;  // 0 ~ 10명
+        p->male = rand() % 6;      // 0 ~ 15명
+        p->female = rand() % 6;    // 0 ~ 15명
+        p->children = rand() % 6;  // 0 ~ 10명
     } while (p->male + p->female + p->children == 0);
 }

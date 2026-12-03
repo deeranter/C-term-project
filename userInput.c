@@ -12,10 +12,25 @@ void user_input(void) {
     // 1. 사용자가 승강기에 막 탑승한 경우 (call == 3 이고 아직 목적지 미입력 상태)
     if (agent[USER_IDX].call == 3 && agent[USER_IDX].target_floor == 0) {
         int dest, close_btn;
-        clear_screen(); // [추가] 입력창이 명확히 보이도록 화면 정리
+        // user_input() 내부 탑승 직후(call == 3 && target_floor == 0) 처리 부분
+        clear_screen();
         printf("==================================================\n");
-        printf(" [%d호기 탑승 완료] 현재 층: %dF\n", agent[USER_IDX].call_evNum + 1, agent[USER_IDX].current_floor);
+        printf("  [%d호기 내부 조작 패널]           현재 층: %dF\n",
+               agent[USER_IDX].call_evNum + 1, agent[USER_IDX].current_floor);
         printf("==================================================\n");
+        printf("  현재 탑승 하중 : %d kg / %d kg\n",
+               elevators[agent[USER_IDX].call_evNum].weight, MAX_WEIGHT);
+        printf("--------------------------------------------------\n");
+
+        // (목적층 dest 및 close_btn 입력 루프는 기존과 동일) ...
+
+        agent[USER_IDX].target_floor = dest;
+        push_and_sort(agent[USER_IDX].call_evNum, dest);
+        elevators[agent[USER_IDX].call_evNum].is_moving = STATE_MOVING;
+        // [수정] Sleep 대신 wait_ticks 설정 (1초 = 2틱, 3초 = 6틱)
+        elevators[agent[USER_IDX].call_evNum].wait_ticks = (close_btn == 1) ? 2 : 6;
+        clear_screen();
+        return;
 
         while (1) {
             printf("목표 층수를 입력하세요 (-10 ~ 100, 0층 제외): ");

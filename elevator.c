@@ -101,9 +101,9 @@ void ev_moving(void) {
     for (int i = 0; i < MAX_ELEVATORS; i++) {
         if (elevators[i].is_moving != STATE_MOVING) continue;
 
-        if (elevators[i].target_count == 0) {
-            elevators[i].is_moving = STATE_IDLE;
-            elevators[i].direction = DIR_STOP;
+        // 문 닫힘 대기 시간이 남아있으면 1틱(0.5초) 차감하고 이동 보류
+        if (elevators[i].wait_ticks > 0) {
+            elevators[i].wait_ticks--;
             continue;
         }
 

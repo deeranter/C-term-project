@@ -1,4 +1,5 @@
 ﻿#include "elevator.h"
+#include <conio.h> // [추가] _kbhit(), _getch() 사용을 위해 필수
 
 #define USER_IDX MAX_AGENT // 5번 인덱스를 사용자 전용으로 지정
 
@@ -11,7 +12,8 @@ void user_input(void) {
     // 1. 사용자가 승강기에 막 탑승한 경우 (call == 3 이고 아직 목적지 미입력 상태)
     if (agent[USER_IDX].call == 3 && agent[USER_IDX].target_floor == 0) {
         int dest, close_btn;
-        printf("\n==================================================\n");
+        clear_screen(); // [추가] 입력창이 명확히 보이도록 화면 정리
+        printf("==================================================\n");
         printf(" [%d호기 탑승 완료] 현재 층: %dF\n", agent[USER_IDX].call_evNum + 1, agent[USER_IDX].current_floor);
         printf("==================================================\n");
 
@@ -54,6 +56,7 @@ void user_input(void) {
         printf("\n%d호기가 %d초 후 %dF(으)로 출발합니다!\n",
                agent[USER_IDX].call_evNum + 1, (close_btn == 1) ? 1 : 3, dest);
         Sleep((close_btn == 1) ? 1000 : 3000);
+        clear_screen();
         return;
     }
 
@@ -71,7 +74,8 @@ void user_input(void) {
         }
 
         int cur_f, dir;
-        printf("\n================ [ 승강기 호출 ] ================\n");
+        clear_screen(); // [추가] 호출 입력창이 깔끔하게 보이도록 화면 정리
+        printf("================ [ 승강기 호출 ] ================\n");
         while (1) {
             printf("현재 계신 층수를 입력하세요 (-10 ~ 100, 0층 제외): ");
             if (scanf("%d", &cur_f) != 1) {
@@ -115,6 +119,7 @@ void user_input(void) {
         if (ev_idx == -1) {
             printf("\n[안내] 현재 운행 가능한 승강기가 없습니다.\n");
             Sleep(1000);
+            clear_screen();
             return;
         }
 
@@ -125,5 +130,6 @@ void user_input(void) {
 
         printf("\n>>> [%d호기]가 배정되어 %dF(으)로 이동을 시작합니다! <<<\n", ev_idx + 1, cur_f);
         Sleep(1200);
+        clear_screen();
     }
 }

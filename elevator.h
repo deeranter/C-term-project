@@ -6,6 +6,10 @@
 #include <stdlib.h> 
 #include <time.h>
 #include <conio.h>
+#include <errno.h>
+#include <limits.h>
+#include <ctype.h>
+#include <string.h>
 
 // ==========================================
 // 1. 시스템 상수 정의
@@ -71,5 +75,7 @@ void ev_moving(void);
 void push_and_sort(int, int);
 void user_input(void);
 void admin_menu(void);
+int  read_int(const char *prompt, int *out);   // 안전한 정수 입력 (성공 0 / 실패 -1)
+void format_floor(int floor, char *buf);       // view.c에서 static 제거 후 공용으로 사용
 
 #endif // ELEVATOR_H

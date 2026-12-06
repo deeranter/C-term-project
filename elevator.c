@@ -88,7 +88,11 @@ void ev_moving(void) {
     for (int i = 0; i < MAX_AGENT; i++) {
         if (agent[i].call == 1) {
             int ev_idx = agent[i].call_evNum;
-            if (ev_idx < 0 || ev_idx >= MAX_ELEVATORS || elevators[ev_idx].is_moving == STATE_MAINT) continue;
+            if (ev_idx < 0 || ev_idx >= MAX_ELEVATORS || elevators[ev_idx].is_moving == STATE_MAINT) {
+                // 배정 불가/점검 중 → 재배차 시도 후 다음 틱에 다시 처리
+                agent[i].call_evNum = find_targetEv(agent[i].current_floor, agent[i].direction);
+                continue;
+            }
 
             push_and_sort(ev_idx, agent[i].current_floor);
             push_and_sort(ev_idx, agent[i].target_floor);
@@ -128,7 +132,7 @@ void ev_moving(void) {
             elevators[i].target_count--;
 
             // 현재 층에서 내릴 승객과 탈 승객 처리
-            for (int j = 0; j < MAX_AGENT; j++) {
+            for (int j = 0; j <= MAX_AGENT; j++) {
                 if (agent[j].call_evNum != i) continue;
                 int p_weight = (agent[j].male * 75) + (agent[j].female * 55) + (agent[j].children * 20);
 
@@ -136,7 +140,8 @@ void ev_moving(void) {
                 if (agent[j].call == 3 && elevators[i].current_floor == agent[j].target_floor) {
                     elevators[i].weight -= p_weight;
                     if (elevators[i].weight < 0) elevators[i].weight = 0;
-                    agent[j].call = 0;       // 0: 미호출(빈 슬롯)
+                    if (j == MAX_AGENT) agent[j].current_floor = agent[j].target_floor; // 사용자 위치 유지
+                    agent[j].call = 0;
                     agent[j].call_evNum = -1;
                 }
                 // [승차] 대기 중(2)인 승객의 출발 층 도착 (최대 하중 체크)

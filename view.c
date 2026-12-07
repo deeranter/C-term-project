@@ -1,7 +1,7 @@
 ﻿#include "elevator.h"
 
 // 층수 포맷팅 내부 헬퍼 (-3 -> "B3F", 15 -> "15F")
-static void format_floor(int floor, char *buf) {
+void format_floor(int floor, char *buf) {
     if (floor < 0) {
         sprintf(buf, "B%dF", abs(floor));
     } else {
@@ -78,6 +78,7 @@ void view_lobby_panel(void) {
 
     if (user->call == 0) {
         // 미호출 상태: 조작 메뉴 출력
+        printf("  현재 위치: %s\n\n", user_f_str);   // 추가
         printf("  원하시는 작업을 선택하세요.\n\n");
         printf("     [ 1 ] 승강기 호출하기 (층수 및 방향 선택)\n");
         printf("     [ 2 ] 관리자 모드 진입\n");

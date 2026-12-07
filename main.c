@@ -21,7 +21,7 @@ int main(void) {
         agent[i].call_evNum = -1;
         agent[i].target_floor = 0;
     }
-
+    agent[MAX_AGENT].current_floor = 1;
     // 3. 0.5초 단위 메인 시뮬레이션 루프
     while (1) {
         user_input();        // 1. 사용자 입력 처리

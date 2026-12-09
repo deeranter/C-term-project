@@ -71,7 +71,7 @@ void view(void) {
 void view_lobby_panel(void) {
     Passengers *user = &agent[MAX_AGENT];
     char user_f_str[10], ev_f_str[10];
-
+    format_floor(user->current_floor, user_f_str);
     printf("\n==================================================\n");
     printf("  ELEVATOR CONTROL SYSTEM          로비 호출 단말\n");
     printf("==================================================\n");
@@ -90,7 +90,7 @@ void view_lobby_panel(void) {
         int remain_floors = calc_floor_gap(elevators[ev_idx].current_floor, user->current_floor);
         double eta_sec = remain_floors * 0.5;
 
-        format_floor(user->current_floor, user_f_str);
+        
         format_floor(elevators[ev_idx].current_floor, ev_f_str);
 
         printf("  [배정 결과]  호출 층수: %s (%s)\n", 
@@ -127,9 +127,9 @@ void view_cabin_panel(void) {
     printf("--------------------------------------------------\n");
 
     if (ev->wait_ticks > 0) {
-        // 문 닫힘 대기 카운트다운 중 (1틱 = 0.5초)
         int remain_sec = (ev->wait_ticks + 1) / 2;
         printf("  문 닫힘 대기 중... 출발까지: %d 초\n", remain_sec);
+        printf("  [C] 문 닫힘 버튼 (누르면 1초 후 출발 / 미입력 시 자동 출발)\n");
     } else if (user->target_floor != 0) {
         int remain_floors = calc_floor_gap(ev->current_floor, user->target_floor);
         printf("  목적층(%s)으로 이동 중... (남은 층수: %d개층)\n", tar_f_str, remain_floors);

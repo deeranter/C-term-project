@@ -4,6 +4,48 @@
 #define MAX_MAINT      4          // 동시 점검 가능 최대 대수
 
 static char admin_pw[PW_MAX] = "admin123!";   // 기본 비밀번호 (정책 만족)
+#define PW_FILE "admin_pw.txt"      // 비밀번호 저장 파일
+
+// 비밀번호를 파일에 저장: 성공 0, 실패 -1
+static int save_password(void) {
+    FILE *f = NULL;
+    if (fopen_s(&f, PW_FILE, "w") != 0 || f == NULL) {
+        return -1;                                  // 파일 열기 실패
+    }
+    if (fprintf(f, "%s\n", admin_pw) < 0) {         // 쓰기 오류 검사
+        fclose(f);
+        return -1;
+    }
+    fclose(f);
+    return 0;
+}
+
+// 프로그램 시작 후 최초 1회만 파일에서 비밀번호 로드
+static void load_password(void) {
+    static int loaded = 0;
+    FILE *f = NULL;
+    char buf[PW_MAX];
+
+    if (loaded) return;
+    loaded = 1;
+
+    if (fopen_s(&f, PW_FILE, "r") != 0 || f == NULL) {
+        // 파일이 없으면 기본 비밀번호로 새로 생성
+        if (save_password() != 0)
+            printf("[경고] 비밀번호 파일을 생성하지 못했습니다. 기본 비밀번호를 사용합니다.\n");
+        return;
+    }
+
+    if (fgets(buf, sizeof(buf), f) != NULL) {
+        buf[strcspn(buf, "\r\n")] = '\0';           // 개행 제거
+        if (check_pw_policy(buf) == 0) {            // 정책에 맞는 경우에만 적용
+            strcpy_s(admin_pw, PW_MAX, buf);
+        } else {
+            printf("[경고] 저장된 비밀번호가 정책에 맞지 않아 기본값을 사용합니다.\n");
+        }
+    }
+    fclose(f);
+}
 
 // 비밀번호 정책 검사: 8자 이상 + 숫자 1개 이상 + 특수문자 1개 이상
 static int check_pw_policy(const char *pw) {
@@ -38,6 +80,7 @@ static void read_password(const char *prompt, char *buf, int size) {
 // 관리자 인증 (3회 실패 시 거부)
 static int admin_login(void) {
     char input[PW_MAX];
+    load_password();  
     for (int attempt = 1; attempt <= 3; attempt++) {
         read_password("관리자 비밀번호: ", input, PW_MAX);
         if (strcmp(input, admin_pw) == 0) return 0;
@@ -127,8 +170,13 @@ static void admin_change_pw(void) {
         Sleep(1000);
         return;
     }
-    strcpy(admin_pw, np);
-    printf("[완료] 비밀번호가 변경되었습니다.\n");
+    strcpy_s(admin_pw, PW_MAX, np);
+    if (save_password() == 0) {
+        printf("[완료] 비밀번호가 변경되어 파일(%s)에 저장되었습니다.\n", PW_FILE);
+    } else {
+        printf("[경고] 비밀번호는 변경되었으나 파일 저장에 실패했습니다.\n");
+        printf("       (프로그램 종료 시 이전 비밀번호로 돌아갑니다)\n");
+    }
     Sleep(1000);
 }
 

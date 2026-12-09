@@ -71,7 +71,7 @@ void view(void) {
 void view_lobby_panel(void) {
     Passengers *user = &agent[MAX_AGENT];
     char user_f_str[10], ev_f_str[10];
-
+    format_floor(user->current_floor, user_f_str);
     printf("\n==================================================\n");
     printf("  ELEVATOR CONTROL SYSTEM          로비 호출 단말\n");
     printf("==================================================\n");
@@ -90,7 +90,7 @@ void view_lobby_panel(void) {
         int remain_floors = calc_floor_gap(elevators[ev_idx].current_floor, user->current_floor);
         double eta_sec = remain_floors * 0.5;
 
-        format_floor(user->current_floor, user_f_str);
+        
         format_floor(elevators[ev_idx].current_floor, ev_f_str);
 
         printf("  [배정 결과]  호출 층수: %s (%s)\n", 

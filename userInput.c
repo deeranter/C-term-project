@@ -61,19 +61,10 @@ static void cabin_input(void) {
     }
 
     // 문 닫힘 버튼
-    while (1) {
-        if (read_int("문 닫힘 버튼을 누르시겠습니까? (1: 누름[1초 후 출발] / 0: 안 누름[3초 후 출발]): ",
-                     &close_btn) != 0 || (close_btn != 0 && close_btn != 1)) {
-            printf("[예외] 1 또는 0을 입력해 주세요.\n");
-            continue;
-        }
-        break;
-    }
-
     u->target_floor = dest;
     push_and_sort(ev_idx, dest);
     elevators[ev_idx].is_moving = STATE_MOVING;
-    elevators[ev_idx].wait_ticks = (close_btn == 1) ? 2 : 6;   // 1초=2틱, 3초=6틱
+    elevators[ev_idx].wait_ticks = 6;   // 기본: 3초(6틱) 후 자동 출발
     clear_screen();
 }
 
@@ -133,6 +124,18 @@ void user_input(void) {
     // 1. 막 탑승한 상태 (목적층 미입력)
     if (u->call == 3 && u->target_floor == 0) {
         cabin_input();
+        return;
+    }
+    if (u->call == 3) {
+        int ev_idx = u->call_evNum;
+        if (_kbhit()) {
+            int k = _getch();                       // 키는 항상 소비 (버퍼 잔류 방지)
+            if ((k == 'c' || k == 'C') &&
+                ev_idx >= 0 && ev_idx < MAX_ELEVATORS &&
+                elevators[ev_idx].wait_ticks > 2) { // 남은 시간이 1초 초과일 때만 단축
+                elevators[ev_idx].wait_ticks = 2;   // 누른 시점부터 1초(2틱) 후 출발
+            }
+        }
         return;
     }
 
